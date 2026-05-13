@@ -1,0 +1,58 @@
+# Physics + table layout + episode/reset behavior.
+# Maps 1:1 to fields of `air_hockey.config.AirHockeyConfig`.
+# Edit a value in place; the simulator will pick it up next time the YAML
+# is loaded (no rebuild needed).
+
+# ---------- simulation step ----------
+dt: 0.02                          # seconds per physics tick
+
+# ---------- table geometry (meters) ----------
+table_length: 1.2                 # x extent: [-L/2, +L/2]
+table_width: 0.7                  # y extent: [-W/2, +W/2]
+goal_width: 0.22                  # slot width on each end edge (|y| <= half)
+puck_radius: 0.03
+striker_radius: 0.03
+
+# ---------- dynamics ----------
+# Viscous decay v_next = v * (1 - friction_coef * dt); half-life ln(2)/k.
+friction_coef: 1.0
+max_striker_speed: 1.5            # env-side cap on commanded striker velocity
+max_puck_speed: 3.0
+
+# ---------- collision model ----------
+collision_mode: direct_transfer   # | normal_impulse
+striker_puck_restitution: 1.0     # used by direct_transfer (elastic at 1.0)
+striker_puck_velocity_transfer: 1.0  # used by normal_impulse only
+wall_restitution: 1.0
+
+# ---------- striker constraints ----------
+# When True, each striker is clamped to its own half AND must stay back from
+# the centerline by `striker_forward_limit_x`. The strip between the two
+# forward-limit lines is a no-mallet neutral zone.
+constrain_strikers_to_half_table: true
+striker_forward_limit_x: 0.1
+
+# ---------- episode + reset ----------
+max_episode_steps: 1000
+history_len: 256                  # ring buffer length (puck + striker frames)
+
+# Puck spawn distribution: "center" | "own_half" | "opp_half"
+puck_init_mode: center
+puck_init_radius: 0.15            # used by "center"
+
+# If true, spawn velocity has magnitude `puck_init_speed` and random direction.
+randomize_initial_puck_velocity: true
+puck_init_speed: 2.0
+
+randomize_striker_position: true  # spawn strikers at random legal positions
+
+# ---------- stall recovery ----------
+# Respawn the puck if it dies inside the neutral strip — neither striker can
+# reach it there, so the rally would otherwise grind to the step cap.
+reset_puck_on_stall: true
+puck_stall_speed: 0.05            # m/s; below this counts as "stalled"
+puck_stall_frames: 30             # 30 * dt = 0.6 s of consecutive stall
+
+# ---------- numerics + RNG ----------
+collision_eps: 1.0e-6
+seed: 0

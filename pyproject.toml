@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "table-air-hockey"
+version = "0.2.0"
+description = "Numpy-based 2D air-hockey simulator + heuristic rule-based policy"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Air Hockey Team" }]
+dependencies = [
+    "numpy",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+gym = ["gymnasium"]
+render = ["fastapi", "uvicorn", "pydantic"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["air_hockey*"]

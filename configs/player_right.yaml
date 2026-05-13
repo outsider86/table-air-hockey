@@ -1,0 +1,26 @@
+# Heuristic policy for the RIGHT (red) player.
+# Maps 1:1 to kwargs of `air_hockey.policies.HeuristicPolicy`.
+
+player_id: 1                      # 1 = right (defends +x edge, attacks -x)
+
+# ---------- speed caps ----------
+action_limit: 1
+target_puck_speed: 2
+
+# ---------- phase tuning ----------
+defense_x_frac: 0.20
+ready_x_frac: 0.30
+strike_offset: 0.02
+approach_tol: 0.02
+recover_speed_threshold: 0.30
+open_corner_margin: 0.04
+phase_hysteresis_speed: 0.05
+
+# ---------- attack flavor ----------
+# direct | wall | random — see player_left.yaml for the long explanation.
+attack_behavior: random
+random_seed: null
+
+# ---------- anti-oscillation ----------
+# EMA weight on the strike target each tick. See player_left.yaml.
+target_smoothing_alpha: 0.1

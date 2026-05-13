@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Table Air Hockey</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Table Air Hockey</h1>
+      <div id="status">Connecting...</div>
+      <canvas id="canvas" width="900" height="525"></canvas>
+      <div class="controls">
+        <p><b>Left (blue):</b> W A S D &nbsp;|&nbsp; <b>Right (red):</b> Arrow keys</p>
+        <p>Hold two keys for diagonals. The right player can be a heuristic instead.</p>
+        <p>Step: <span id="step">0</span> | Mode: <span id="mode">-</span> | Reward (P0): <span id="reward">0</span></p>
+        <p class="debug">Phases: <span id="phases">-</span></p>
+        <p class="debug">Action: <span id="action">P1=(0.00, 0.00)  P2=(0.00, 0.00)</span></p>
+        <p class="debug"><span id="keys">Held: (none)</span></p>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

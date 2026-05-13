@@ -1,0 +1,66 @@
+# Heuristic policy for the LEFT (blue) player.
+# Maps 1:1 to kwargs of `air_hockey.policies.HeuristicPolicy`.
+# `player_id` is consumed by the loader; the rest go to the policy's __init__.
+
+player_id: 0                      # 0 = left (defends -x edge, attacks +x)
+
+# ---------- speed caps ----------
+# Policy-level ceiling on the commanded striker velocity (m/s). The solver
+# guarantees |v_s_ideal| <= action_limit by construction, so this is a
+# hard cap. Keep <= physics.max_striker_speed.
+action_limit: 1
+
+# Desired post-collision puck speed for closed-loop strikes (m/s). The solver
+# clamps this to the feasibility ceiling s_max = -v_p_aim + sqrt(4*A^2 - v_p_perp^2)
+# whenever the requested speed exceeds what the action_limit can deliver.
+target_puck_speed: 2
+
+# ---------- phase tuning ----------
+# Defense parking line, as a fraction of own-half-length out from own goal
+# (0 = on the goal line, 1 = at the centerline). Used as a fallback when
+# the closed-loop redirect is infeasible.
+defense_x_frac: 0.20
+
+# Ready/home line (used in RECOVER and READY phases).
+ready_x_frac: 0.30
+
+# Extra distance behind the puck where the strike approach point sits.
+strike_offset: 0.02
+
+# Switch from CHASE to THROUGH-STRIKE once we're within this many meters of
+# the closed-loop strike target.
+approach_tol: 0.02
+
+# Below this puck speed (m/s), RECOVER would yield to READY (advisory only
+# in the current phase machine).
+recover_speed_threshold: 0.30
+
+# Distance from the exact goal corner that we aim at (meters). Smaller =
+# riskier but harder to save.
+open_corner_margin: 0.04
+
+# Puck speed (m/s) below which we treat the puck as "idle" — prevents the
+# DEFEND/STRIKE phases from flickering when v_x is near zero.
+phase_hysteresis_speed: 0.05
+
+# ---------- attack flavor ----------
+# "direct" — aim straight at the open corner of the opponent goal.
+# "wall"   — aim at the MIRROR of the open corner across the same-side
+#            top/bottom wall. By the law of reflection, the puck makes
+#            ONE wall bounce on the way to the real corner. The closed-
+#            loop solver is unchanged; only the aim point shifts.
+# "random" — flip a coin per strike attempt between "direct" and "wall".
+#            The choice is cached for the duration of each attempt so
+#            the aim doesn't jitter between ticks.
+attack_behavior: random
+
+# Seed for the per-policy RNG (used by "random" attack mode). null = OS entropy.
+random_seed: null
+
+# ---------- anti-oscillation ----------
+# EMA weight applied to the strike target each tick:
+#   smoothed = alpha * raw  +  (1 - alpha) * previous_smoothed
+# 1.0 = no smoothing (raw target every tick, can oscillate). 0.0 = frozen.
+# Lower values damp high-frequency wobble from puck_vel jitter at the cost
+# of slower response to genuine trajectory changes.
+target_smoothing_alpha: 0.1

@@ -1,0 +1,48 @@
+body {
+  background: #1e1e1e;
+  color: #f0f0f0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+#status {
+  font-size: 0.9em;
+  margin-bottom: 8px;
+  color: #888;
+}
+
+canvas {
+  display: block;
+  margin: 0 auto;
+  background: #0f3a2d;
+  border: 2px solid #aaa;
+  border-radius: 6px;
+}
+
+.controls {
+  margin-top: 16px;
+  font-size: 0.95em;
+  color: #ccc;
+}
+
+.controls p {
+  margin: 4px 0;
+}
+
+.controls p.debug {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: #9ad;
+  font-size: 0.85em;
+}
